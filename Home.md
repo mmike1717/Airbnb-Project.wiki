@@ -1,0 +1,70 @@
+Welcome to the Airbnb-Project wiki!
+
+store = {
+  session: {},
+  spots: {
+    
+    allSpots: {
+      [spotId]: {
+        spotData,
+      },
+      optionalOrderedList: [],
+    },
+    
+    singleSpot: {
+      spotData,
+      SpotImages: [imagesData],
+      Owner: {
+        ownerData,
+      },
+    },
+  },
+  // Again the idea here is two have separate slices for the different data responses you receive from your routes.
+  // For example, you could use each of these slices specifically for the component you are dealing with on the frontend.
+  reviews: {
+    
+    spot: {
+      [reviewId]: {
+        reviewData,
+        User: {
+          userData,
+        },
+        ReviewImages: [imagesData],
+      },
+      optionalOrderedList: [],
+    },
+   
+    user: {
+      [reviewId]: {
+        reviewData,
+        User: {
+          userData,
+        },
+        Spot: {
+          spotData,
+        },
+        ReviewImages: [imagesData],
+      },
+      optionalOrderedList: [],
+    },
+  },
+  bookings: {
+    user: {
+      [bookingId]: {
+        bookingData,
+        Spot: {
+          spotData,
+        },
+      },
+      optionalOrderedList: [],
+    },
+    // Note here that your responses can actually be different here as well.
+    // HINT: What information should you see if you own this spot? (Refer to API Docs).
+    spot: {
+      [bookingId]: {
+        bookingData,
+      },
+      optionalOrderedList: [],
+    },
+  },
+};
